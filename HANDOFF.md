@@ -14,6 +14,11 @@ blockers: []
 
 Live status for whoever picks up the build next (human or Claude). Updated every push. Keep this file under 8 KB: dated history goes to `docs/history/HANDOFF-archive.md` (Done log, old decisions, planning-ID map), and `git log` has the rest.
 
+## Nov 28: standard-stack lane C, step 4 (spec `docs/product/SPEC-REACT-PLAYGROUND.md`)
+- **Done (slice 1, PR open):** `docs/design/tokens.json` and `themes.css` are now byte copies of building-blocks `97c425b` (were Hearth's); `design-system.test.ts` reads Paper from `tokens.json` instead of a pasted table; `docs/design/README.md` names the source and refresh steps; tests RPG-1..4 in `packages/web/test/tokens-source.test.ts`. The page and its CSS are unchanged. Web tests 191 passed 3x (155 browser cases skip without Playwright here).
+- **Next:** slice 2, Vite and React scaffold that still builds one file under the CSP and size budget (decision gate: stop and ask Chase if React breaks `scripts/check-live.ts` MAX_BYTES). Then port views, lint strict plus the studio CI template (studio-agents `templates/ci`), cut over; live deploy waits for Chase's go.
+- **Decision to review:** the DARK-7 dark-surface fork still lives here; an upstream building-blocks intake is not filed yet.
+
 ## Nov 27: engineering standard (intakes #134 lint, #136 gitleaks, #137 dev-loop gaps)
 - **Done (config only):** studio ESLint gate (`eslint.config.mjs`, `eslint.studio-local.mjs` ignoring the generated plugin bundles, `npm run lint`, `.github/workflows/lint.yml`), warn-only: 29 warnings, 0 errors. `security.yml` (gitleaks over full history and `npm audit --omit=dev` at high; dependency review removed because the dependency graph is off, add it back once it is on), `codeql.yml` (javascript-typescript and actions), all actions SHA-pinned. `.nvmrc` 22.
 - **Next:** clear the 29 warnings in small PRs, then set the repository variable `STUDIO_LINT_STRICT=1`. Then Prettier (#135; pre-commit and CHANGELOG landed Nov 27).
