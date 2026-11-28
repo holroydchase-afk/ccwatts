@@ -41,11 +41,14 @@ const html = readFileSync(htmlPath, "utf8");
 const template = readFileSync(new URL("../src/template.html", import.meta.url), "utf8");
 const fontBytes = readFileSync(new URL("../src/fonts/AtkinsonHyperlegibleNext-latin.woff2", import.meta.url));
 
-// Copied as-is from holroydchase-afk/hearth main docs/design/tokens.json, themes.paper (Nov 21, 2026).
-const HEARTH_PAPER = {
-  light: { bg: "#F7F7F4", surface: "#FFFFFF", ink: "#1E1B17", muted: "#5C564E", line: "#E3DED4", fill: "#EFECE5", accent: "#AD371D", accentInk: "#FFFFFF", accentSoft: "#F2EAE5", tabLine: "#928E87" },
-  dark: { bg: "#131210", surface: "#1C1A17", ink: "#F1EEE8", muted: "#B2ACA2", line: "#2E2B27", fill: "#24221E", accent: "#FF8A65", accentInk: "#000000", accentSoft: "#3D281F", tabLine: "#696661" },
-} as const;
+// Paper's colours come from docs/design/tokens.json, copied from building-blocks (RPG-4), not pasted here.
+const TOKENS_JSON = JSON.parse(readFileSync(new URL("../../../docs/design/tokens.json", import.meta.url), "utf8")) as {
+  themes: { paper: { light: Record<string, string>; dark: Record<string, string> } };
+};
+const PAPER_KEYS = ["bg", "surface", "ink", "muted", "line", "fill", "accent", "accentInk", "accentSoft", "tabLine"] as const;
+const paperMode = (mode: "light" | "dark") =>
+  Object.fromEntries(PAPER_KEYS.map((k) => [k, TOKENS_JSON.themes.paper[mode][k] as string])) as Record<(typeof PAPER_KEYS)[number], string>;
+const HEARTH_PAPER = { light: paperMode("light"), dark: paperMode("dark") } as const;
 // DARK-7 (intake #108, docs/product/SPEC-DARK-ELEVATION.md): ccwatts forks hearth Paper dark in four tokens
 // so cards step lighter than the page (Material 3 tonal surfaces; hearth surface #1C1A17 on bg is 1.08:1).
 // Source: SPEC-DARK-ELEVATION "What changes". Upstream fix: a hearth intake to adopt the same values
