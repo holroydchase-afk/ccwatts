@@ -8,6 +8,7 @@ on:
     branches: [main]
   schedule:
     - cron: "41 6 * * 1" # weekly, catches drift from new Node, npm or action releases
+  workflow_dispatch: {}
 
 permissions:
   contents: read

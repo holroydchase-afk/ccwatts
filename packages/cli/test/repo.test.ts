@@ -189,6 +189,12 @@ describe("workflows (RB-4)", () => {
     expect(ci).toMatch(/tsx scripts\/check-private\.ts/);
   });
 
+  it("RB-4g ci.yml also runs weekly and on demand, so drift shows up without a push", () => {
+    const ci = read(`${wfDir}/ci.yml`);
+    expect(ci).toMatch(/schedule:\s*\n\s*- cron: "[^"]+"/);
+    expect(ci).toMatch(/workflow_dispatch:/);
+  });
+
   it("RB-4c pages.yml deploys only after a successful CI run on a push", () => {
     const pages = read(`${wfDir}/pages.yml`);
     expect(pages).toMatch(/\bworkflow_run:[\s{]*workflows:\s*\[\s*["']?CI["']?\s*\]/);
