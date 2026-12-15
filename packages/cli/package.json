@@ -33,6 +33,10 @@
   "publishConfig": {
     "access": "public"
   },
+  "bugs": {
+    "url": "https://github.com/holroydchase-afk/ccwatts/issues"
+  },
+  "author": "Chase Holroyd",
   "homepage": "https://chaseholroyd.com/ccwatts/",
   "keywords": [
     "claude-code",
@@ -40,6 +44,8 @@
     "electricity",
     "kwh",
     "carbon",
-    "cli"
+    "cli",
+    "mcp",
+    "claude"
   ]
 }

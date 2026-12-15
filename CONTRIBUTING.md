@@ -32,6 +32,8 @@ These are not style preferences; a PR that breaks one will not be merged.
 3. Keep one change per PR, and run `npm test` before you push.
 4. Open the PR with the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) filled in.
 
+Changes land only by pull request, with every check green. The maintainer merges; anything that changes the live playground or an npm release waits for their go.
+
 Changes to the energy model also update [METHODOLOGY.md](METHODOLOGY.md) and `methodology/params.json`.
 
 ## Reporting bugs and security issues

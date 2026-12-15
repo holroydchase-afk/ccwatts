@@ -3,7 +3,7 @@
 stage: beta
 goal: portfolio
 milestone: CCW-M4
-now: SITEHDR site header + info drawer built (intake #127), pending qa-tdd 3x and ux-reviewer. GitHub hold lifted (Chase, Nov 13: "do whatever you need to do without me"). Method v0.1.1 PR open; working the stable-demo plan (/mnt/project-files/ccwatts-reviews/2026-11-13-stable-demo-plan.md), a few pushes a day
+now: Dec 15 showcase-ready pass (README quick start, weekly CI, metadata); PR open
 next: 0.2.0 is on npm (Nov 16); post the v0.2.0 GitHub Release and send the portfolio INTAKE; later majors TS 7, tsup 9, zod 4
 waiting_on_chase:
   - Go on M4.7 Leverage (proposed in docs/internal/IDEAS.md)
@@ -13,6 +13,10 @@ blockers: []
 -->
 
 Live status for whoever picks up the build next (human or Claude). Updated every push. Keep this file under 8 KB: dated history goes to `docs/history/HANDOFF-archive.md` (Done log, old decisions, planning-ID map), and `git log` has the rest.
+
+## Dec 15: showcase-ready pass (public repo cleanup)
+- **Done (PR open):** full-history gitleaks clean (358 commits, also weekly in `security.yml`); README opens with a two-line quick start (`npx ccwatts --demo`); CI also runs weekly (Mon 06:41 UTC; Pages ignores it, deploy needs a push); npm metadata adds `bugs`, `author`, two keywords; `docs/runs/` and `docs/intakes/` moved to the private workshop repo (`ccwatts/`, workshop PR 2). `docs/reviews/` and `docs/spikes/` stay: `methodology/params.json` cites the spike as a source and tests cite the review.
+- **Next:** repo About text and topics, private vulnerability reporting (SECURITY.md depends on it). No npm publish without Chase's go; package.json metadata changes go out with the next release.
 
 ## Nov 28: standard-stack lane C, step 4 (spec `docs/product/SPEC-REACT-PLAYGROUND.md`)
 - **Done (slice 1, PR open):** `docs/design/tokens.json` and `themes.css` are now byte copies of building-blocks `97c425b` (were Hearth's); `design-system.test.ts` reads Paper from `tokens.json` instead of a pasted table; `docs/design/README.md` names the source and refresh steps; tests RPG-1..4 in `packages/web/test/tokens-source.test.ts`. The page and its CSS are unchanged. Web tests 191 passed 3x (155 browser cases skip without Playwright here).
