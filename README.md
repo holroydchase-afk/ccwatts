@@ -8,6 +8,11 @@
 
 ![ccwatts running in a terminal on sample data: one command prints an electricity range, an everyday comparison and the split by model, token type and project](docs/images/cli-demo.gif)
 
+```
+npx ccwatts --demo   # 30 seconds, no install, sample data
+npx ccwatts          # your own last 30 days (Node 22+)
+```
+
 > Screenshots and the terminal recording use synthetic sample data (`fixtures/claude-code/demo.jsonl`), not anyone's real usage. The output is the real CLI's.
 
 ## Why it exists
