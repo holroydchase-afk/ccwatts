@@ -8,7 +8,7 @@ next: 0.2.0 is on npm (Nov 16); post the v0.2.0 GitHub Release and send the port
 waiting_on_chase:
   - Go on M4.7 Leverage (proposed in docs/internal/IDEAS.md)
   - Repo settings: turn on secret scanning and push protection; add the npm-publish environment
-  - Repo settings (#113): About gear: description, topics, website (exact text in docs/product/SPEC-REPO-STANDARDS.md); Settings > Code security: turn on Private vulnerability reporting (SECURITY.md depends on it)
+  - Repo settings (#113): now code in studio-agents `settings/repo-settings.json`; waits only for the studio settings App install and `apply_enabled` (no click needed from Chase if the App thread finishes)
 blockers: []
 -->
 
@@ -16,7 +16,8 @@ Live status for whoever picks up the build next (human or Claude). Updated every
 
 ## Dec 15: showcase-ready pass (public repo cleanup)
 - **Done (PR open):** full-history gitleaks clean (358 commits, also weekly in `security.yml`); README opens with a two-line quick start (`npx ccwatts --demo`); CI also runs weekly (Mon 06:41 UTC; Pages ignores it, deploy needs a push); npm metadata adds `bugs`, `author`, two keywords; `docs/runs/` and `docs/intakes/` moved to the private workshop repo (`ccwatts/`, workshop PR 2). `docs/reviews/` and `docs/spikes/` stay: `methodology/params.json` cites the spike as a source and tests cite the review.
-- **Next:** repo About text and topics, private vulnerability reporting (SECURITY.md depends on it). No npm publish without Chase's go; package.json metadata changes go out with the next release.
+- **Settings as code (studio-agents PRs 280, 281, merged):** the ccwatts entry in `settings/repo-settings.json` now holds the About text, website, topics, private vulnerability reporting (SECURITY.md depends on it) and a main ruleset requiring a PR plus checks `test (22)`, `test (26)`, `browser`. Nothing is applied until the studio-agents settings App is installed and `apply_enabled` flips; check the "Repo settings log" issue there for the first dry-run table.
+- **Next:** No npm publish without Chase's go; package.json metadata changes go out with the next release.
 
 ## Nov 28: standard-stack lane C, step 4 (spec `docs/product/SPEC-REACT-PLAYGROUND.md`)
 - **Done (slice 1, PR open):** `docs/design/tokens.json` and `themes.css` are now byte copies of building-blocks `97c425b` (were Hearth's); `design-system.test.ts` reads Paper from `tokens.json` instead of a pasted table; `docs/design/README.md` names the source and refresh steps; tests RPG-1..4 in `packages/web/test/tokens-source.test.ts`. The page and its CSS are unchanged. Web tests 191 passed 3x (155 browser cases skip without Playwright here).
